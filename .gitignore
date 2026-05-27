@@ -1,0 +1,36 @@
+# Python virtual ── environment ─────────────────────────────
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/.pytest_cache/
+
+# ── Variables de entorno (NUNCA al repositorio) ────────
+.env
+backend/.env
+frontend/.env
+
+# ── Node modules ───────────────────────────────────────
+frontend/node_modules/
+frontend/build/
+
+# ── Archivos subidos por usuarios ──────────────────────
+backend/uploads/
+
+# ── Modelo ML (se puede regenerar) ────────────────────
+backend/app/ml/modelo_rl.pkl
+
+# ── Logs ───────────────────────────────────────────────
+*.log
+logs/
+
+# ── Sistema operativo ──────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── VS Code ────────────────────────────────────────────
+.vscode/
+
+# ── Docker ─────────────────────────────────────────────
+.dockerignore
