@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext'
 import { iniciales, textoRol, formatFecha } from '../../utils/helpers'
 import { MdEdit, MdSave, MdCamera, MdLock } from 'react-icons/md'
 import { toast } from 'react-toastify'
+import Avatar from '../../components/ui/Avatar'
 
 const Perfil = () => {
   const { usuario, actualizarUsuario } = useAuth()
@@ -93,37 +94,33 @@ const Perfil = () => {
       <div className="card">
         <div className="flex flex-col sm:flex-row items-center
                         sm:items-start gap-6">
-
-          {/* Avatar con botón de foto */}
-          <div className="relative flex-shrink-0">
-            <div className="w-24 h-24 rounded-full bg-primary-100
-                            flex items-center justify-center overflow-hidden
-                            border-4 border-white shadow-md">
-              {usuario?.foto_url
-                ? <img src={usuario.foto_url} alt="Foto de perfil"
-                       className="w-full h-full object-cover" />
-                : <span className="text-3xl font-bold text-primary-600">
-                    {iniciales(usuario?.nombre_completo)}
-                  </span>
-              }
-            </div>
-            <button
-              onClick={() => fileRef.current.click()}
-              className="absolute bottom-0 right-0 w-8 h-8 bg-primary-600
-                         rounded-full flex items-center justify-center
-                         text-white hover:bg-primary-700 transition-colors
-                         shadow-md"
-            >
-              <MdCamera size={16} />
-            </button>
-            <input
-              ref={fileRef}
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={handleFoto}
-            />
-          </div>
+                        
+                {/* Photo Button Avatar */}
+<div className="relative flex-shrink-0">
+  <Avatar
+    nombre={usuario?.nombre_completo}
+    fotoUrl={usuario?.foto_url}
+    tamanio="xl"
+    className="border-4 border-white shadow-md"
+  />
+  <button
+    onClick={() => fileRef.current.click()}
+    className="absolute bottom-0 right-0 w-8 h-8 bg-primary-600
+               rounded-full flex items-center justify-center
+               text-white hover:bg-primary-700 transition-colors
+               shadow-md"
+    title="Cambiar foto de perfil"
+  >
+    <MdCamera size={16} />
+  </button>
+  <input
+    ref={fileRef}
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+    className="hidden"
+    onChange={handleFoto}
+  />
+</div>
 
           {/* Info básica */}
           <div className="flex-1 text-center sm:text-left">

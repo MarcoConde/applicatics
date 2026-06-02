@@ -4,34 +4,42 @@ import Modal from '../../components/ui/Modal'
 import ConfirmarEliminar from '../../components/ui/ConfirmarEliminar'
 import TablaVacia from '../../components/ui/TablaVacia'
 import Spinner from '../../components/ui/Spinner'
-import { formatFecha, iniciales, textoRol } from '../../utils/helpers'
-import { MdAdd, MdEdit, MdDelete, MdPerson } from 'react-icons/md'
+import Avatar from '../../components/ui/Avatar'
+import { formatFecha, textoRol } from '../../utils/helpers'
+import { MdAdd, MdEdit, MdDelete } from 'react-icons/md'
 import { toast } from 'react-toastify'
 
-const ROLES = ['admin','jefe','desarrollador','analista','invitado']
+const ROLES = ['admin', 'jefe', 'desarrollador', 'analista', 'invitado']
 
 const colorRol = (rol) => ({
-  admin:        'badge-danger',
-  jefe:         'badge-warning',
-  desarrollador:'badge-info',
-  analista:     'badge-success',
-  invitado:     'badge-gray',
+  admin:         'badge-danger',
+  jefe:          'badge-warning',
+  desarrollador: 'badge-info',
+  analista:      'badge-success',
+  invitado:      'badge-gray',
 }[rol] || 'badge-gray')
 
 const FormUsuario = ({ inicial, onGuardar, onCancelar }) => {
   const [form, setForm] = useState(inicial || {
-    nombre_completo: '', email: '', password: '',
-    rol: 'desarrollador', telefono: '',
-    direccion: '', estado_civil: '', genero: '',
+    nombre_completo: '',
+    email:           '',
+    password:        '',
+    rol:             'desarrollador',
+    telefono:        '',
+    direccion:       '',
+    estado_civil:    '',
+    genero:          '',
   })
-  const [errores, setErrores] = useState({})
+  const [errores, setErrores]   = useState({})
   const [cargando, setCargando] = useState(false)
   const esEdicion = !!inicial
 
   const validar = () => {
     const e = {}
-    if (!form.nombre_completo) e.nombre_completo = 'El nombre es obligatorio'
-    if (!form.email)           e.email           = 'El correo es obligatorio'
+    if (!form.nombre_completo)
+      e.nombre_completo = 'El nombre es obligatorio'
+    if (!form.email)
+      e.email = 'El correo es obligatorio'
     else if (!/\S+@\S+\.\S+/.test(form.email))
       e.email = 'Correo inválido'
     if (!esEdicion && !form.password)
@@ -54,19 +62,25 @@ const FormUsuario = ({ inicial, onGuardar, onCancelar }) => {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid grid-cols-2 gap-4">
+
+        {/* Nombre completo */}
         <div className="col-span-2">
           <label className="label">Nombre completo *</label>
           <input
-            className={`input-field ${errores.nombre_completo ? 'border-red-400' : ''}`}
+            className={`input-field
+              ${errores.nombre_completo ? 'border-red-400' : ''}`}
             value={form.nombre_completo}
             onChange={e => setForm({ ...form, nombre_completo: e.target.value })}
             placeholder="Nombre y apellido"
           />
           {errores.nombre_completo && (
-            <p className="text-red-500 text-xs mt-1">{errores.nombre_completo}</p>
+            <p className="text-red-500 text-xs mt-1">
+              {errores.nombre_completo}
+            </p>
           )}
         </div>
 
+        {/* Email */}
         <div>
           <label className="label">Correo electrónico *</label>
           <input
@@ -75,12 +89,14 @@ const FormUsuario = ({ inicial, onGuardar, onCancelar }) => {
             value={form.email}
             onChange={e => setForm({ ...form, email: e.target.value })}
             placeholder="correo@ejemplo.com"
+            disabled={esEdicion}
           />
           {errores.email && (
             <p className="text-red-500 text-xs mt-1">{errores.email}</p>
           )}
         </div>
 
+        {/* Rol */}
         <div>
           <label className="label">Rol *</label>
           <select
@@ -94,12 +110,14 @@ const FormUsuario = ({ inicial, onGuardar, onCancelar }) => {
           </select>
         </div>
 
+        {/* Contraseña temporal solo en creación */}
         {!esEdicion && (
           <div className="col-span-2">
             <label className="label">Contraseña temporal *</label>
             <input
               type="text"
-              className={`input-field ${errores.password ? 'border-red-400' : ''}`}
+              className={`input-field
+                ${errores.password ? 'border-red-400' : ''}`}
               value={form.password}
               onChange={e => setForm({ ...form, password: e.target.value })}
               placeholder="El usuario la cambiará en su primer login"
@@ -113,6 +131,7 @@ const FormUsuario = ({ inicial, onGuardar, onCancelar }) => {
           </div>
         )}
 
+        {/* Teléfono */}
         <div>
           <label className="label">Teléfono</label>
           <input
@@ -123,6 +142,7 @@ const FormUsuario = ({ inicial, onGuardar, onCancelar }) => {
           />
         </div>
 
+        {/* Género */}
         <div>
           <label className="label">Género</label>
           <select
@@ -138,6 +158,7 @@ const FormUsuario = ({ inicial, onGuardar, onCancelar }) => {
           </select>
         </div>
 
+        {/* Estado civil */}
         <div>
           <label className="label">Estado civil</label>
           <select
@@ -153,6 +174,7 @@ const FormUsuario = ({ inicial, onGuardar, onCancelar }) => {
           </select>
         </div>
 
+        {/* Dirección */}
         <div>
           <label className="label">Dirección</label>
           <input
@@ -162,14 +184,27 @@ const FormUsuario = ({ inicial, onGuardar, onCancelar }) => {
             placeholder="La Paz, Bolivia"
           />
         </div>
+
       </div>
 
+      {/* Botones */}
       <div className="flex gap-3 justify-end pt-2">
-        <button type="button" onClick={onCancelar} className="btn-secondary">
+        <button
+          type="button"
+          onClick={onCancelar}
+          className="btn-secondary"
+        >
           Cancelar
         </button>
-        <button type="submit" disabled={cargando} className="btn-primary">
-          {cargando ? 'Guardando...' : esEdicion ? 'Actualizar' : 'Crear usuario'}
+        <button
+          type="submit"
+          disabled={cargando}
+          className="btn-primary"
+        >
+          {cargando
+            ? 'Guardando...'
+            : esEdicion ? 'Actualizar usuario' : 'Crear usuario'
+          }
         </button>
       </div>
     </form>
@@ -177,13 +212,13 @@ const FormUsuario = ({ inicial, onGuardar, onCancelar }) => {
 }
 
 const Usuarios = () => {
-  const [usuarios, setUsuarios]     = useState([])
-  const [cargando, setCargando]     = useState(true)
-  const [modalCrear, setModalCrear] = useState(false)
-  const [editando, setEditando]     = useState(null)
-  const [eliminando, setEliminando] = useState(null)
-  const [busqueda, setBusqueda]     = useState('')
-  const [filtroRol, setFiltroRol]   = useState('')
+  const [usuarios, setUsuarios]       = useState([])
+  const [cargando, setCargando]       = useState(true)
+  const [modalCrear, setModalCrear]   = useState(false)
+  const [editando, setEditando]       = useState(null)
+  const [eliminando, setEliminando]   = useState(null)
+  const [busqueda, setBusqueda]       = useState('')
+  const [filtroRol, setFiltroRol]     = useState('')
 
   const cargar = async () => {
     setCargando(true)
@@ -213,7 +248,7 @@ const Usuarios = () => {
   const handleEditar = async (datos) => {
     try {
       await axiosInstance.put(`/usuarios/${editando.id}`, datos)
-      toast.success('Usuario actualizado')
+      toast.success('Usuario actualizado correctamente')
       setEditando(null)
       cargar()
     } catch (err) {
@@ -224,7 +259,7 @@ const Usuarios = () => {
   const handleEliminar = async () => {
     try {
       await axiosInstance.delete(`/usuarios/${eliminando.id}`)
-      toast.success('Usuario desactivado')
+      toast.success('Usuario desactivado correctamente')
       setEliminando(null)
       cargar()
     } catch {
@@ -233,8 +268,8 @@ const Usuarios = () => {
   }
 
   const usuariosFiltrados = usuarios.filter(u => {
-    const coincide = u.nombre_completo.toLowerCase()
-      .includes(busqueda.toLowerCase()) ||
+    const coincide =
+      u.nombre_completo.toLowerCase().includes(busqueda.toLowerCase()) ||
       u.email.toLowerCase().includes(busqueda.toLowerCase())
     const coincideRol = filtroRol ? u.rol === filtroRol : true
     return coincide && coincideRol
@@ -244,6 +279,8 @@ const Usuarios = () => {
 
   return (
     <div className="space-y-6">
+
+      {/* Cabecera */}
       <div className="flex flex-col sm:flex-row sm:items-center
                       justify-between gap-4">
         <div>
@@ -256,7 +293,8 @@ const Usuarios = () => {
           onClick={() => setModalCrear(true)}
           className="btn-primary flex items-center gap-2"
         >
-          <MdAdd size={20} /> Nuevo usuario
+          <MdAdd size={20} />
+          Nuevo usuario
         </button>
       </div>
 
@@ -290,8 +328,8 @@ const Usuarios = () => {
             <table className="w-full">
               <thead>
                 <tr>
-                  {['Usuario','Rol','Teléfono','Estado civil',
-                    'Registro','Estado','Acciones'].map(h => (
+                  {['Usuario', 'Rol', 'Teléfono', 'Estado civil',
+                    'Género', 'Registro', 'Estado', 'Acciones'].map(h => (
                     <th key={h} className="table-header">{h}</th>
                   ))}
                 </tr>
@@ -299,25 +337,22 @@ const Usuarios = () => {
               <tbody>
                 {usuariosFiltrados.map(u => (
                   <tr key={u.id} className="table-row-hover">
+
+                    {/* Usuario — avatar + nombre + email + dirección */}
                     <td className="table-cell">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-primary-100
-                                        flex items-center justify-center
-                                        flex-shrink-0 overflow-hidden">
-                          {u.foto_url
-                            ? <img src={u.foto_url} alt=""
-                                   className="w-full h-full object-cover" />
-                            : <span className="text-primary-600 font-semibold
-                                               text-sm">
-                                {iniciales(u.nombre_completo)}
-                              </span>
-                          }
-                        </div>
+                        <Avatar
+                          nombre={u.nombre_completo}
+                          fotoUrl={u.foto_url}
+                          tamanio="sm"
+                        />
                         <div>
                           <p className="font-medium text-secondary-800 text-sm">
                             {u.nombre_completo}
                           </p>
-                          <p className="text-xs text-secondary-400">{u.email}</p>
+                          <p className="text-xs text-secondary-400">
+                            {u.email}
+                          </p>
                           {u.direccion && (
                             <p className="text-xs text-secondary-400">
                               {u.direccion}
@@ -326,32 +361,54 @@ const Usuarios = () => {
                         </div>
                       </div>
                     </td>
+
+                    {/* Rol */}
                     <td className="table-cell">
                       <span className={colorRol(u.rol)}>
                         {textoRol(u.rol)}
                       </span>
                     </td>
-                    <td className="table-cell text-sm">
+
+                    {/* Teléfono */}
+                    <td className="table-cell text-sm text-secondary-600">
                       {u.telefono || '—'}
                     </td>
-                    <td className="table-cell text-sm capitalize">
+
+                    {/* Estado civil */}
+                    <td className="table-cell text-sm text-secondary-600 capitalize">
                       {u.estado_civil || '—'}
                     </td>
-                    <td className="table-cell text-xs">
+
+                    {/* Género */}
+                    <td className="table-cell text-sm text-secondary-600 capitalize">
+                      {u.genero || '—'}
+                    </td>
+
+                    {/* Fecha de registro */}
+                    <td className="table-cell text-xs text-secondary-500">
                       {formatFecha(u.creado_en)}
                     </td>
+
+                    {/* Estado de la cuenta */}
                     <td className="table-cell">
                       {u.primer_login
-                        ? <span className="badge-warning">Pendiente login</span>
-                        : <span className="badge-success">Activo</span>
+                        ? <span className="badge-warning">
+                            Pendiente login
+                          </span>
+                        : <span className="badge-success">
+                            Activo
+                          </span>
                       }
                     </td>
+
+                    {/* Acciones */}
                     <td className="table-cell">
                       <div className="flex gap-1">
                         <button
                           onClick={() => setEditando(u)}
                           className="p-1.5 rounded hover:bg-secondary-100
                                      text-secondary-500 transition-colors"
+                          title="Editar usuario"
                         >
                           <MdEdit size={16} />
                         </button>
@@ -359,11 +416,13 @@ const Usuarios = () => {
                           onClick={() => setEliminando(u)}
                           className="p-1.5 rounded hover:bg-red-50
                                      text-red-500 transition-colors"
+                          title="Desactivar usuario"
                         >
                           <MdDelete size={16} />
                         </button>
                       </div>
                     </td>
+
                   </tr>
                 ))}
               </tbody>
@@ -372,6 +431,7 @@ const Usuarios = () => {
         )}
       </div>
 
+      {/* Modal crear usuario */}
       <Modal
         abierto={modalCrear}
         onCerrar={() => setModalCrear(false)}
@@ -384,6 +444,7 @@ const Usuarios = () => {
         />
       </Modal>
 
+      {/* Modal editar usuario */}
       <Modal
         abierto={!!editando}
         onCerrar={() => setEditando(null)}
@@ -399,13 +460,15 @@ const Usuarios = () => {
         )}
       </Modal>
 
+      {/* Modal confirmar eliminación */}
       <ConfirmarEliminar
         abierto={!!eliminando}
         onCerrar={() => setEliminando(null)}
         onConfirmar={handleEliminar}
         titulo="Desactivar usuario"
-        mensaje={`¿Desactivar a "${eliminando?.nombre_completo}"?`}
+        mensaje={`¿Desactivar la cuenta de "${eliminando?.nombre_completo}"? El usuario no podrá iniciar sesión.`}
       />
+
     </div>
   )
 }
