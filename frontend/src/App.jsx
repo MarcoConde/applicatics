@@ -11,49 +11,54 @@ import Dashboard           from './pages/dashboard/Dashboard'
 import Proyectos           from './pages/proyectos/Proyectos'
 import Tareas              from './pages/tareas/Tareas'
 import Usuarios            from './pages/usuarios/Usuarios'
+import Incidencias         from './pages/incidencias/Incidencias'
+import Cronograma          from './pages/cronograma/Cronograma'
 import Prediccion          from './pages/prediccion/Prediccion'
+import Reportes            from './pages/reportes/Reportes'
 import Perfil              from './pages/perfil/Perfil'
-
-const Placeholder = ({ titulo }) => (
-  <div className="card">
-    <h2 className="page-title">{titulo}</h2>
-    <p className="text-secondary-400 mt-2 text-sm">
-      Módulo en construcción
-    </p>
-  </div>
-)
+import Configuracion       from './pages/configuracion/Configuracion'
 
 function App() {
   return (
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <BrowserRouter future={{
+      v7_startTransition: true,
+      v7_relativeSplatPath: true,
+    }}>
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<Login />} />
 
           <Route element={<ProtectedRoute />}>
-            <Route path="/cambiar-password" element={<CambiarPassword />} />
+            <Route path="/cambiar-password"
+                   element={<CambiarPassword />} />
           </Route>
 
           <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>
-              <Route path="/dashboard"    element={<Dashboard />} />
-              <Route path="/proyectos"    element={<Proyectos />} />
-              <Route path="/tareas"       element={<Tareas />} />
-              <Route path="/cronograma"   element={<Placeholder titulo="Cronograma" />} />
-              <Route path="/incidencias"  element={<Placeholder titulo="Incidencias" />} />
-              <Route path="/prediccion"   element={<Prediccion />} />
-              <Route path="/reportes"     element={<Placeholder titulo="Reportes" />} />
-              <Route path="/perfil"       element={<Perfil />} />
+              <Route path="/dashboard"   element={<Dashboard />} />
+              <Route path="/proyectos"   element={<Proyectos />} />
+              <Route path="/tareas"      element={<Tareas />} />
+              <Route path="/cronograma"  element={<Cronograma />} />
+              <Route path="/incidencias" element={<Incidencias />} />
+              <Route path="/prediccion"  element={<Prediccion />} />
+              <Route path="/reportes"    element={<Reportes />} />
+              <Route path="/perfil"      element={<Perfil />} />
 
-              <Route element={<ProtectedRoute rolesPermitidos={['admin']} />}>
-                <Route path="/usuarios"      element={<Usuarios />} />
-                <Route path="/configuracion" element={<Placeholder titulo="Configuración" />} />
+              <Route element={
+                <ProtectedRoute rolesPermitidos={['admin']} />
+              }>
+                <Route path="/usuarios"
+                       element={<Usuarios />} />
+                <Route path="/configuracion"
+                       element={<Configuracion />} />
               </Route>
             </Route>
           </Route>
 
-          <Route path="/"  element={<Navigate to="/dashboard" replace />} />
-          <Route path="*"  element={<Navigate to="/dashboard" replace />} />
+          <Route path="/"
+                 element={<Navigate to="/dashboard" replace />} />
+          <Route path="*"
+                 element={<Navigate to="/dashboard" replace />} />
         </Routes>
 
         <ToastContainer
