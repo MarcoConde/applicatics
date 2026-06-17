@@ -159,7 +159,7 @@ const Login = () => {
           </form>
 
           <p className="text-center text-xs text-secondary-400 mt-6">
-            Acceso seguro con JWT · Applicatics Bolivia 2025
+            Acceso seguro con JWT · Applicatics Bolivia 2026
           </p>
         </div>
       </div>

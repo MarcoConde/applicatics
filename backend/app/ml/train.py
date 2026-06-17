@@ -10,8 +10,10 @@ from sklearn.metrics import (
     f1_score, roc_auc_score, confusion_matrix,
     classification_report,
 )
-from dataset import generar_dataset
-
+try:
+    from app.ml.dataset import generar_dataset
+except ImportError:
+    from dataset import generar_dataset
 
 # ─────────────────────────────────────────────────────────────
 # CONFIGURACION
