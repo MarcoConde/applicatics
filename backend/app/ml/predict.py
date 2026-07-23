@@ -1,6 +1,8 @@
 import joblib
 import numpy as np
 import os
+import shutil
+from fastapi import UploadFile, File
 from datetime import date
 from sqlalchemy.orm import Session
 from app.models.tarea import Tarea
@@ -160,3 +162,4 @@ def _generar_recomendaciones(features: dict, nivel: str) -> list:
         recomendaciones.append("Mantener el ritmo actual y monitorear semanalmente")
 
     return recomendaciones
+

@@ -346,10 +346,12 @@ const Tareas = () => {
                       </td>
                       <td className="table-cell text-xs">
                         {t.fecha_limite ? (
-                          <span className={dias !== null && dias < 0
-                            ? 'text-red-500 font-medium' : ''}>
+                          <span className={
+                            dias !== null && dias < 0 && t.estado !== 'completado'
+                              ? 'text-red-500 font-medium' : ''
+                          }>
                             {formatFecha(t.fecha_limite)}
-                            {dias !== null && dias < 0 && (
+                            {dias !== null && dias < 0 && t.estado !== 'completado' && (
                               <span className="block">
                                 {Math.abs(dias)}d vencido
                               </span>

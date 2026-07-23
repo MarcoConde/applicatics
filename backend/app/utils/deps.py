@@ -39,13 +39,16 @@ def get_usuario_actual(
 
 def require_roles(*roles: str):
     """Decorador que verifica que el usuario tenga uno de los roles permitidos"""
+    allowed_roles = [str(role) for role in roles]
+
     def verificar(usuario: Usuario = Depends(get_usuario_actual)):
-        if usuario.rol not in roles:
+        if usuario.rol not in allowed_roles:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
-                detail=f"Acceso denegado. Se requiere rol: {', '.join(roles)}",
+                detail=f"Acceso denegado. Se requiere rol: {', '.join(allowed_roles)}",
             )
         return usuario
+
     return verificar
 
 

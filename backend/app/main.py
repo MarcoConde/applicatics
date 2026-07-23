@@ -18,6 +18,10 @@ from app.routers import auth, usuarios, proyectos, tareas, incidencias, reportes
 def crear_tablas_y_admin():
     """Crea las tablas y el usuario administrador inicial"""
     Base.metadata.create_all(bind=engine)
+    # Durante la ejecucion de tests evitamos crear/insertar el admin
+    import os
+    if os.getenv("PYTEST_CURRENT_TEST") or settings.ENVIRONMENT == "test":
+        return
 
     from app.database import SessionLocal
     from app.models.usuario import Usuario

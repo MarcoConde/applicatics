@@ -10,6 +10,7 @@ class PrediccionRL(Base):
 
     id             = Column(Integer, primary_key=True, index=True)
     proyecto_id    = Column(Integer, ForeignKey("proyectos.id"), nullable=False)
+    usuario_id     = Column(Integer, ForeignKey("usuarios.id"), nullable=False)
     prob_retraso   = Column(Float,   nullable=False)
     nivel_riesgo   = Column(String(20), nullable=False)
     features_json  = Column(Text,    nullable=True)
@@ -17,3 +18,4 @@ class PrediccionRL(Base):
 
     # Relaciones
     proyecto = relationship("Proyecto", back_populates="predicciones")
+    usuario  = relationship("Usuario")

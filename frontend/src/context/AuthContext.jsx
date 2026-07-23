@@ -40,13 +40,12 @@ export const AuthProvider = ({ children }) => {
 
   // Función de login
   const login = useCallback(async (email, password) => {
-    // FastAPI espera los datos de login como FormData
-    const formData = new FormData();
+    const formData = new URLSearchParams();
     formData.append("username", email);
     formData.append("password", password);
 
     const res = await axiosInstance.post("/auth/login", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
     });
 
     const { access_token, usuario: datosUsuario } = res.data;

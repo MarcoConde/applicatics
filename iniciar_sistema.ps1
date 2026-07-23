@@ -1,4 +1,4 @@
-Write-Host ""
+from .usuario import Usercal
 Write-Host "SISTEMA APPLICATICS - INICIANDO" -ForegroundColor Cyan
 Write-Host ""
 

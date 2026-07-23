@@ -67,8 +67,8 @@ def listar_usuarios(
     db: Session = Depends(get_db),
     _=Depends(solo_admin),
 ):
-    """Lista todos los usuarios — solo admin"""
-    return db.query(Usuario).filter(Usuario.activo == True).all()
+    """Lista todos los usuarios del sistema — solo admin"""
+    return db.query(Usuario).order_by(Usuario.id).all()
 
 
 @router.post("", response_model=UsuarioRespuesta,
